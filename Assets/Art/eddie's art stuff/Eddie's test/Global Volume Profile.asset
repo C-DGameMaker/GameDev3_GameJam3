@@ -18,10 +18,10 @@ MonoBehaviour:
     m_Value: {x: 0.85704213, y: 0.8902062, z: 1, w: -0.1751314}
   midtones:
     m_OverrideState: 0
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 0.61327136, y: 0.65827966, z: 1, w: 0}
   highlights:
     m_OverrideState: 0
-    m_Value: {x: 0.5622828, y: 0.69748074, z: 1, w: -0.08756566}
+    m_Value: {x: 0.04041946, y: 0.4147056, z: 1, w: 0.50788087}
   shadowsStart:
     m_OverrideState: 0
     m_Value: 0
@@ -84,6 +84,22 @@ MonoBehaviour:
   rounded:
     m_OverrideState: 0
     m_Value: 0
+--- !u!114 &-3660497310031471762
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81180773991d8724ab7f2d216912b564, type: 3}
+  m_Name: ChromaticAberration
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ChromaticAberration
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.195
 --- !u!114 &-2385137635717643502
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -148,6 +164,7 @@ MonoBehaviour:
   - {fileID: -7064057443429450571}
   - {fileID: -2385137635717643502}
   - {fileID: -1201436534621911300}
+  - {fileID: -3660497310031471762}
 --- !u!114 &1500362385475623317
 MonoBehaviour:
   m_ObjectHideFlags: 3
