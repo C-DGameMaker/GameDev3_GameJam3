@@ -21,7 +21,7 @@ MonoBehaviour:
     m_Value: {x: 1, y: 1, z: 1, w: 0}
   highlights:
     m_OverrideState: 0
-    m_Value: {x: 0.5622828, y: 0.69748074, z: 1, w: -0.017513132}
+    m_Value: {x: 0.5622828, y: 0.69748074, z: 1, w: -0.08756566}
   shadowsStart:
     m_OverrideState: 0
     m_Value: 0
