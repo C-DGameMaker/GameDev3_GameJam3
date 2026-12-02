@@ -18,4 +18,15 @@ public class Inventory : MonoBehaviour
     {
         itemGotten.Add(itemName);
     }
+
+    public void RemoveFromInventory(string itemName)
+    {
+        foreach(var item in itemGotten)
+        {
+            if(itemName == item)
+            {
+                itemGotten.Remove(item);
+            }
+        }
+    }
 }
