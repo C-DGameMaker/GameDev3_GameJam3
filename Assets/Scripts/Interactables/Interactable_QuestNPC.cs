@@ -23,6 +23,7 @@ public class Interactable_QuestNPC : MonoBehaviour, IInteractable
     public void Interact()
     {
         CheckQuestStatus();
+        Debug.Log(sentences);
         if (GameManager.Instance.dialogueManager.inDialogue == true)
         {
             GameManager.Instance.dialogueManager.DisplayNextString();

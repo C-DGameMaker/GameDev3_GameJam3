@@ -43,6 +43,7 @@ public class QuestManager : MonoBehaviour
 
         ActiveQuest accepetedQuest = new ActiveQuest(quest);
         activeQuests[quest.questName] = accepetedQuest;
+        GameManager.Instance.questUIDisplay.DisplayQuest(accepetedQuest);
         Debug.Log("AcceptedQuest");
     }
 
@@ -78,6 +79,7 @@ public class QuestManager : MonoBehaviour
         quest.completed = true;
         activeQuests.Remove(quest.activeQuest.questName);
         completedQuestName.Add(quest.activeQuest.questName);
+        GameManager.Instance.questUIDisplay.UnDisplayQuest();
 
         if(quest.activeQuest.reward.type == QuestRewardType.gold)
         {
