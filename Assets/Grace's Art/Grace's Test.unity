@@ -119,6 +119,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &200715032 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7985974569186381559, guid: 3549c174def78f844be06c82e5209241, type: 3}
+  m_PrefabInstance: {fileID: 2064608511}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &200715034
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200715032}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 514b4258461e33141950ff1ddd0b76e4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &358667190
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -781,6 +808,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3549c174def78f844be06c82e5209241, type: 3}
       insertIndex: -1
       addedObject: {fileID: 603142985}
+    - targetCorrespondingSourceObject: {fileID: 7985974569186381559, guid: 3549c174def78f844be06c82e5209241, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 200715034}
   m_SourcePrefab: {fileID: 100100000, guid: 3549c174def78f844be06c82e5209241, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
