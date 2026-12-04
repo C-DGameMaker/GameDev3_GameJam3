@@ -16,6 +16,17 @@ public class DialogueManager : MonoBehaviour
 
     public void StartDialogue(string[] sentences)
     {
+        if (sentences == null || sentences.Length == 0)
+        {
+            Debug.LogWarning("No dialogue sentences provided!");
+            return;
+        }
+
+        if (dialogueQueue == null)
+        {
+            dialogueQueue = new Queue<string>();
+        }
+
         GameManager.Instance.UIManager.ShowDialoguePanel();
         inDialogue = true;
         PlayerController.movementController.canMove = false;
