@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public SaveDataManager saveDataManager;
     public GameStateManager gameStateManager;
     public EventSystemHandler eventSystemHandler;
+    public QuestUIDisplay questUIDisplay;
 
     private void Awake()
     {
