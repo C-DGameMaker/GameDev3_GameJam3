@@ -4,6 +4,11 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
+/// <summary>
+/// Done by: Charlie Dobson with the help of a tutorial website
+/// Holds all the quests
+/// </summary>
+
 public class QuestManager : MonoBehaviour
 {
     public static QuestManager questInstance { get; private set; }
@@ -25,6 +30,7 @@ public class QuestManager : MonoBehaviour
         }
     }
 
+    // Checks to see if you can accept quest, returns a bool
     public bool CanAcceptQuest(QuestObject quest)
     {
         if (activeQuests.ContainsKey(quest.questName)) return false;
@@ -37,6 +43,7 @@ public class QuestManager : MonoBehaviour
         return true;
     }
 
+    // Accepots the quest if you can, and displays it. 
     public void AcceptQuest(QuestObject quest)
     {
         if (!CanAcceptQuest(quest)) return;
@@ -47,6 +54,7 @@ public class QuestManager : MonoBehaviour
         Debug.Log("AcceptedQuest");
     }
 
+    // Reports the quest progress. If it is done, completes the quest.
     public void ReportProgress(QuestObjectiveType type, string targetName, int amount = 1)
     {
         List<ActiveQuest> questsToComplete = new List<ActiveQuest>();
@@ -74,6 +82,7 @@ public class QuestManager : MonoBehaviour
         }
     }
 
+    // Completes the quest, and gives out reward. 
     private void CompleteQuest(ActiveQuest quest)
     {
         quest.completed = true;
@@ -94,6 +103,7 @@ public class QuestManager : MonoBehaviour
     }
 }
 
+// Shows the most active quest to check. 
 public class ActiveQuest
 {
     public QuestObject activeQuest;
@@ -113,6 +123,8 @@ public class ActiveQuest
 
 }
 
+
+// Shows all active objectives in said quest. 
 public class ActiveObjective
 {
     public QuestObjective questObjective;

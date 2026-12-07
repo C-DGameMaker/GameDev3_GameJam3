@@ -1,6 +1,9 @@
 using TMPro;
 using UnityEngine;
-
+/// <summary>
+/// Done by Charlie Dobson
+/// Dialogue based interactable for quest
+/// </summary>
 public class Interactable_QuestNPC : MonoBehaviour, IInteractable
 {
     private string[] sentences;
@@ -12,15 +15,15 @@ public class Interactable_QuestNPC : MonoBehaviour, IInteractable
     public QuestObject quest;
     public TextMeshProUGUI promptText;
 
-    public void ShowPrompt()
+    public void ShowPrompt() //Show propmpt
     {
         promptText.text = "E";
     }
-    public void HidePrompt()
+    public void HidePrompt() //Hide prompt
     {
         promptText.text = "";
     }
-    public void Interact()
+    public void Interact() //For interacting with a person
     {
         CheckQuestStatus();
         Debug.Log(sentences);
@@ -34,7 +37,7 @@ public class Interactable_QuestNPC : MonoBehaviour, IInteractable
         }
     }
 
-    public void CheckQuestStatus()
+    public void CheckQuestStatus() //Checks the current status of the quest and then updates the sentences accordingly
     {
         if (QuestManager.questInstance.completedQuestName.Contains(quest.questName))
         {

@@ -1,5 +1,8 @@
 using UnityEngine;
-
+/// <summary>
+/// DOne by: Charlie Dobson
+/// lets the prompt canvas always looks at the camera
+/// </summary>
 public class PromptLookAtCamera : MonoBehaviour
 {
     public Camera inGameCamera;

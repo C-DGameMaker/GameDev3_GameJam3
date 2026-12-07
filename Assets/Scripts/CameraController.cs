@@ -1,11 +1,16 @@
 using UnityEngine;
-
+/// <summary>
+/// Done by: Charlie Dobson
+/// Controls the camera
+/// </summary>
 public class CameraController : MonoBehaviour
 {
+    // Variables
     [Header("Camera Controller")]
     public Transform playerCharacter;
     public Vector3 offset;
 
+    // Makes sure playerCharacter is not null and that the offset is set to something
     private void Start()
     {
         if(playerCharacter == null)
@@ -17,6 +22,7 @@ public class CameraController : MonoBehaviour
 
     }
 
+    // Moves the camera in relation to the player
     private void LateUpdate()
     {
         Vector3 cameraOffset = playerCharacter.rotation * offset;

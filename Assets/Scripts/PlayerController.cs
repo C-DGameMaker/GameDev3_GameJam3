@@ -3,9 +3,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.Rendering.DebugUI;
 
+/// <summary>
+/// Done by: Charlie Dobson
+/// Purpose: Be able to have the player do things. 
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
 {
+    //Variables
     public static PlayerController movementController;
     [Header("Player Movement Variables")]
 
@@ -44,6 +49,8 @@ public class PlayerController : MonoBehaviour
         canMove = true;
     }
 
+    // All methods for the player
+
     public void FixedUpdate()
     {
         HandlePlayerMovement();
@@ -52,16 +59,20 @@ public class PlayerController : MonoBehaviour
     }
 
     #region Movement
+
+    // Takes the variable from the arrow keys, and puts it into a vector two
     public void OnMove(InputAction.CallbackContext context)
     {
         movementInput = context.ReadValue<Vector2>();
     }
 
+    // Same thing with movement but instead of a vector 2 its a float. 
     public void OnTurn(InputAction.CallbackContext context)
     {
         turnInput = context.ReadValue<float>();
     }
 
+    // If player can't move, then it does nothing. However, if the player can move, turns the player game object the same way you press on the arrow keys. 
     public void HandlePlayerTurning()
     {
         if (canMove == false) return;
@@ -71,13 +82,15 @@ public class PlayerController : MonoBehaviour
         playerRB.MoveRotation(playerRB.rotation * Quaternion.Euler(0, turn, 0));
     }
 
+    // Handle players movement, had to change some stuff to fit with the turning. 
     private void HandlePlayerMovement()
     {
         if (canMove == false) return;
-        Vector3 move = (transform.forward * movementInput.y + transform.right * movementInput.x) * playerSpeed * Time.deltaTime;
+        Vector3 move = (transform.forward * movementInput.y + transform.right * movementInput.x) * playerSpeed * Time.deltaTime; // The transform forward/Transform right are so turning works. 
         playerRB.MovePosition(playerRB.position + move);
     }        
 
+    // When you hit the jump key, you jump. And it sets the isJumpingHash to true. 
     public void Jump()
     {
         if (Mathf.Abs(playerRB.linearVelocity.y) < 0.01f) playerRB.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
@@ -86,7 +99,9 @@ public class PlayerController : MonoBehaviour
     #endregion
 
     #region Interactable
+    // All things related to interacting
 
+    // When entering a trigger, see if it has IInteractable. if so, show propmpt
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out IInteractable foundInteractable))
@@ -96,6 +111,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // When exitinf a trigger, see if it has IInteractable. if so, hide propmpt/Make target interactable null. 
+    // Redundent to get the compotent, eh
     private void OnTriggerExit(Collider other)
     {
         if (other.TryGetComponent(out IInteractable foundInteractable))
@@ -105,6 +122,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Preform interact on an object if they have the Target interactable
     public void OnInteract(InputAction.CallbackContext callback)
     {
         if (callback.performed)
@@ -120,6 +138,7 @@ public class PlayerController : MonoBehaviour
 
     #region Animations
 
+    // Animations didn't end up working in the final build, however there was a time where they did. 
     public void HandleAnimations()
     {
         if (movementInput != Vector2.zero) //Sets the animation for moving
@@ -136,6 +155,7 @@ public class PlayerController : MonoBehaviour
     #endregion
 
     #region Other stuff
+    // I put my pause toggle in here cause it made more sense to me for it to be in the player script than the game State script
     public void PauseToggle()
     {
         if (GameManager.Instance.gameStateManager.currentState == GameStates.gamePlay)

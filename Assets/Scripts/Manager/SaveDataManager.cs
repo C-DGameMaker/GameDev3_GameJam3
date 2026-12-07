@@ -2,7 +2,10 @@ using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using UnityEditor;
 using UnityEngine;
-
+/// <summary>
+/// Done by: Charlie DObson
+/// was supposed to let you let yoru game and load it, never got it in. 
+/// </summary>
 [System.Serializable]
 public class SaveData
 {
@@ -32,6 +35,7 @@ public class SaveDataManager : MonoBehaviour
         
     }
 
+    // Saves the data to a json file since it's a dscriptable object
     public void SaveData()
     {
         SaveData saveData = new SaveData();
@@ -40,6 +44,7 @@ public class SaveDataManager : MonoBehaviour
         Debug.Log("Saved Game");
     }
 
+    // Loads the data, and if nothing is there resets the data
     public void LoadData()
     {
         if(File.Exists(Application.persistentDataPath + "/playerInfo.json"))
